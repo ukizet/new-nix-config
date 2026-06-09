@@ -91,6 +91,14 @@
       # rmpc # TUI music player
     ];
 
+    programs = {
+      nh = {
+        enable = true;
+        clean.extraArgs = "--keep-since 4d --keep 3";
+        flake = "/home/sas/new-nix-config";
+      };
+    };
+
     # List font packages installed in system profile.
     fonts.packages = with pkgs; [
       ibm-plex

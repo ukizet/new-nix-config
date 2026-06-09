@@ -1,7 +1,10 @@
-{ self, ... }:
-{
-  flake.nixosModules.niri = { pkgs, lib, config, ... }:
-  {
+{self, ...}: {
+  flake.nixosModules.niri = {
+    pkgs,
+    lib,
+    config,
+    ...
+  }: {
     imports = [
       self.nixosModules.dolphin
       self.nixosModules.labwc
@@ -33,8 +36,7 @@
       xwayland-satellite
     ];
 
-    home-manager.users.${self.user} = { config, ... }: {
-
+    home-manager.users.${self.user} = {config, ...}: {
       services.polkit-gnome.enable = true; # Enable Gnome polkit.
       systemd.user.services.polkit-gnome = {
         Service = {
@@ -51,11 +53,15 @@
       xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
       # Write custom config file.
-      xdg.configFile."niri/config-nix.kdl".text = /* kdl */ ''
-        window-rule {
-            geometry-corner-radius ${self.border.main}
-        }
-      '';
+      xdg.configFile."niri/config-nix.kdl".text =
+        /*
+        kdl
+        */
+        ''
+          window-rule {
+              geometry-corner-radius ${self.border.main}
+          }
+        '';
 
       # Set default applications.
       xdg.mimeApps = {
