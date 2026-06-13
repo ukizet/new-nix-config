@@ -21,7 +21,7 @@
       # self.nixosModules.cinnamon
       # self.nixosModules.gnome
       # self.nixosModules.hyprland
-      self.nixosModules.niri
+      self.nixosModules.niri-wrapped
       # self.nixosModules.plasma
     ];
 
@@ -80,9 +80,6 @@
       };
     };
 
-    # Enable CUPS to print documents.
-    services.printing.enable = true;
-
     # Enable bluetooth.
     hardware.bluetooth.enable = true;
 
@@ -103,9 +100,10 @@
     services.tlp = {
       enable = true;
       settings = {
-        # Improve performance on battery.
-        CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_performance";
-        PLATFORM_PROFILE_ON_BAT = "performance";
+        CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+        PLATFORM_PROFILE_ON_BAT = "balanced";
+        CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+        PLATFORM_PROFILE_ON_AC = "performance";
       };
     };
 

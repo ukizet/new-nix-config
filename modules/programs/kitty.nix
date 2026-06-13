@@ -1,6 +1,9 @@
-{ self, ... }:
-{
-  flake.nixosModules.kitty = { config, lib, ... }: {
+{self, ...}: {
+  flake.nixosModules.kitty = {
+    config,
+    lib,
+    ...
+  }: {
     options = {
       kitty.wal = {
         enable = lib.mkOption {
@@ -16,7 +19,7 @@
           enable = true;
           font = {
             name = "${self.font.mono}";
-            size = 13;
+            size = 20;
           };
           settings = {
             confirm_os_window_close = 0;

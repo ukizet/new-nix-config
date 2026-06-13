@@ -61,14 +61,6 @@
               html.enable = true;
               # css.enable = true;
               # tailwind.enable = true;
-              dart = {
-                enable = true;
-                # lsp.enable = true;
-                # flutter-tools = {
-                #   enable = true;
-                #   color.enable = true;
-                # };
-              };
               yaml.enable = true;
               toml.enable = true;
             };

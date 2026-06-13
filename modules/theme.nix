@@ -37,11 +37,11 @@ in {
         cursorTheme = {
           name = "Bibata-Modern-Classic";
           package = pkgs.bibata-cursors;
-          size = 24;
+          size = 42;
         };
         font = {
           name = "${self.font.mono}";
-          size = 13;
+          size = 16;
         };
       };
 

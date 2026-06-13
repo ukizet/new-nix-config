@@ -50,7 +50,7 @@
         up = "nh os boot -u";
         dv = "devenv shell";
         ys = "yabridgectl sync --prune";
-        en = "cd ~/nix-config && nvim";
+        en = "cd ~/new-nix-config && nvim";
         ec = "cd ~/.config && nvim";
         lam = "llama-server -m ~/models/Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf -dev Vulkan0,Vulkan1 -ngl all --flash-attn on --cache-type-k q4_0 --cache-type-v q4_0 -np 1 -c 65536 --jinja -t 4 -b 256 -ub 128 --host 127.0.0.1 --port 8033";
         zerod = "zeroclaw daemon";
