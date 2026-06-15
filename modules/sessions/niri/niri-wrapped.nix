@@ -40,6 +40,21 @@
               desc = "Browser: Zen";
               cmd = "zen";
             }
+            {
+              key = "e";
+              desc = "Explorer: Nautilus";
+              cmd = "nautilus";
+            }
+            {
+              key = "o";
+              desc = "Obsidian";
+              cmd = "obsidian";
+            }
+            {
+              key = "v";
+              desc = "Video Editor: Kdenlive";
+              cmd = "kdenlive";
+            }
           ])}"; }
           }
         '';

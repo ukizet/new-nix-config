@@ -1,10 +1,28 @@
-{self, ...}: {
-  flake.nixosModules.video_prod = {pkgs, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.video_prod = {pkgs, ...}: let
+    wrappedKdenlive = inputs.wrappers.lib.wrapPackage {
+      inherit pkgs;
+      package = pkgs.kdePackages.kdenlive;
+      env = {
+        QT_STYLE_OVERRIDE = "breeze";
+
+        QT_PLUGIN_PATH = "${pkgs.kdePackages.breeze}/lib/qt-6/plugins:${pkgs.kdePackages.breeze}/lib/qt-5/plugins";
+      };
+
+      preHook = ''
+        unset QT_QPA_PLATFORMTHEME
+        unset QT_QPA_PLATFORMTHEME_NAME
+      '';
+    };
+  in {
     environment.systemPackages = with pkgs; [
-      # (pkgs.bottles.override {removeWarningPopup = true; })
-      # davinci-resolve
       # obs-studio
-      # video-trimmer
+      wrappedKdenlive
+      blender
     ];
   };
 }

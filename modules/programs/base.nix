@@ -12,6 +12,11 @@
 
     # List packages installed in system profile.
     environment.systemPackages = with pkgs; [
+      (python3.withPackages (python-pkgs:
+        with python-pkgs; [
+          requests
+        ]))
+      yt-dlp
       gnome-clocks
       kdePackages.okular
       kdePackages.partitionmanager
@@ -86,10 +91,10 @@
       # dua
       # bleachbit
       # zeroclaw
-      vscodium-fhs
-      android-tools
-      gradle
-      javaPackages.compiler.openjdk17
+      # vscodium-fhs
+      # android-tools
+      # gradle
+      # javaPackages.compiler.openjdk17
       # rmpc # TUI music player
     ];
 
@@ -99,6 +104,7 @@
         clean.extraArgs = "--keep-since 4d --keep 3";
         flake = "/home/sas/new-nix-config";
       };
+      localsend.enable = true;
     };
 
     # List font packages installed in system profile.

@@ -1,10 +1,13 @@
-{
+{self, ...}: {
   flake.nixosModules.gaming = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       # prismlauncher
+      lutris
     ];
 
-    programs.steam.enable = true;
-    programs.gamescope.enable = true;
+    programs = {
+      steam.enable = true;
+      gamescope.enable = true;
+    };
   };
 }
