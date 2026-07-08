@@ -26,6 +26,8 @@
 
         # 1. Read the static file and append dynamic Nix variables
         "config.kdl".content = ''
+          include "/home/${self.user}/.config/niri/colors.kdl"
+          include "/home/${self.user}/.config/niri/config-nix.kdl"
           ${builtins.readFile ./config.kdl}
           binds {
             ${builtins.readFile ./binds.kdl}

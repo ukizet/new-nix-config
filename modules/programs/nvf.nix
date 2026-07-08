@@ -48,8 +48,8 @@
               enableTreesitter = true;
               nix = {
                 enable = true;
-                extraDiagnostics.enable = true;
-                lsp.enable = true;
+                # extraDiagnostics.enable = true;
+                # lsp.enable = true;
               };
               # rust.enable = true;
               python.enable = true;
@@ -71,7 +71,7 @@
                 pickers = {
                   find_files = {
                     hidden = true;
-                    find_command = ["rg" "--files" "--hidden" "--glob" "!**/.git/*"];
+                    # find_command = ["rg" "--files" "--hidden" "--glob" "!**/.git/*"];
                   };
                   live_grep = {
                     additional_args = ["--hidden"];

@@ -8,6 +8,7 @@
       self.nixosModules.nvf
       self.nixosModules.audio_prod
       self.nixosModules.video_prod
+      self.nixosModules.git
     ];
 
     # List packages installed in system profile.

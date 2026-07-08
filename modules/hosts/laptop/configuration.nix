@@ -12,7 +12,6 @@
       self.nixosModules.laptopHardware
 
       self.nixosModules.base
-      self.nixosModules.gamedev
       self.nixosModules.gaming
 
       self.nixosModules.fastfetch
