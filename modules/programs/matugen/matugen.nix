@@ -1,7 +1,14 @@
-{ self, inputs, ... }:
 {
-  flake.nixosModules.matugen = { pkgs, lib, ... }:
-  # let 
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.matugen = {
+    pkgs,
+    lib,
+    ...
+  }:
+  # let
   #     # Building the latest matugen 4.1.0 for --opacity flag.
   #     matugen = pkgs.matugen.overrideAttrs (old: {
   #       version = "4.1.0";
@@ -25,97 +32,102 @@
   #     });
   # in
   {
-    environment.systemPackages = [ inputs.matugen.packages."x86_64-linux".default ];
+    environment.systemPackages = [inputs.matugen.packages."x86_64-linux".default];
 
     home-manager.users.${self.user}.imports = [
-    {
-      home.activation.matugen = "${inputs.matugen.packages."x86_64-linux".default}/bin/matugen image ${self.wallpaper} --opacity 0.85 --source-color-index 0";
-      
-      home.packages = with pkgs; [
-        kdePackages.breeze
-        kdePackages.qt6ct
-        killall
-        libsForQt5.qt5ct
-      ];
+      {
+        home.activation.matugen = "${inputs.matugen.packages."x86_64-linux".default}/bin/matugen image ${self.wallpaper} --opacity 0.85 --source-color-index 0";
 
-      xdg.configFile = {
-        "matugen/config.toml" = {
-          text = /* toml */ ''
-            [config]
-            [templates.gtk3]
-            input_path = '${builtins.toString ./templates/gtk-colors.css}'
-            output_path = '~/.config/gtk-3.0/colors.css'
+        home.packages = with pkgs; [
+          kdePackages.breeze
+          kdePackages.qt6ct
+          killall
+          libsForQt5.qt5ct
+          libsForQt5.qtstyleplugin-kvantum
+        ];
 
-            [templates.gtk4]
-            input_path = '${builtins.toString ./templates/gtk-colors.css}'
-            output_path = '~/.config/gtk-4.0/colors.css'
+        xdg.configFile = {
+          "matugen/config.toml" = {
+            text =
+              /*
+              toml
+              */
+              ''
+                [config]
+                [templates.gtk3]
+                input_path = '${builtins.toString ./templates/gtk-colors.css}'
+                output_path = '~/.config/gtk-3.0/colors.css'
 
-            [templates.color-scheme]
-            input_path = '${builtins.toString ./templates/Matugen.colors}'
-            output_path = '~/.local/share/color-schemes/Matugen.colors'
+                [templates.gtk4]
+                input_path = '${builtins.toString ./templates/gtk-colors.css}'
+                output_path = '~/.config/gtk-4.0/colors.css'
 
-            [templates.qt5ct]
-            input_path = '${builtins.toString ./templates/qtct-colors.conf}'
-            output_path = '~/.config/qt5ct/colors/matugen.conf'
+                [templates.color-scheme]
+                input_path = '${builtins.toString ./templates/Matugen.colors}'
+                output_path = '~/.local/share/color-schemes/Matugen.colors'
 
-            [templates.qt6ct]
-            input_path = '${builtins.toString ./templates/qtct-colors.conf}'
-            output_path = '~/.config/qt6ct/colors/matugen.conf'
+                [templates.qt5ct]
+                input_path = '${builtins.toString ./templates/qtct-colors.conf}'
+                output_path = '~/.config/qt5ct/colors/matugen.conf'
 
-            [templates.kvantum_kvconfig]
-            input_path = '${builtins.toString ./templates/kvantum-colors.kvconfig}'
-            output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
-            
-            [templates.kvantum_svg]
-            input_path = '${builtins.toString ./templates/kvantum-colors.svg}'
-            output_path = '~/.config/Kvantum/matugen/matugen.svg'
+                [templates.qt6ct]
+                input_path = '${builtins.toString ./templates/qtct-colors.conf}'
+                output_path = '~/.config/qt6ct/colors/matugen.conf'
 
-            [templates.niri]
-            input_path = '${builtins.toString ./templates/niri-colors.kdl}'
-            output_path = '~/.config/niri/colors.kdl'
+                [templates.kvantum_kvconfig]
+                input_path = '${builtins.toString ./templates/kvantum-colors.kvconfig}'
+                output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
 
-            [templates.waybar]
-            input_path = '${builtins.toString ./templates/colors.css}'
-            output_path = '~/.config/waybar/colors.css'
+                [templates.kvantum_svg]
+                input_path = '${builtins.toString ./templates/kvantum-colors.svg}'
+                output_path = '~/.config/Kvantum/matugen/matugen.svg'
+
+                [templates.niri]
+                input_path = '${builtins.toString ./templates/niri-colors.kdl}'
+                output_path = '~/.config/niri/colors.kdl'
+
+                [templates.waybar]
+                input_path = '${builtins.toString ./templates/colors.css}'
+                output_path = '~/.config/waybar/colors.css'
+              '';
+          };
+
+          "kdeglobals".text = ''
+            [UiSettings]
+            ColorScheme=Matugen
+          '';
+          "Kvantum/kvantum.kvconfig".text = ''
+            [General]
+            theme=matugen
           '';
         };
 
-        "kdeglobals".text = ''
-          [UiSettings]
-          ColorScheme=Matugen
-        '';
-        "Kvantum/kvantum.kvconfig".text = ''
-          [General]
-          theme=matugen
-        '';
-      };
+        qt = {
+          enable = true;
+          platformTheme.name = lib.mkForce "qt6ct";
+          style.name = lib.mkForce "kvantum";
 
-      qt = {
-        enable = true;
-        platformTheme.name = lib.mkForce "qt6ct";
-        style.name = lib.mkForce "kvantum";
+          qt5ctSettings = {
+            Appearance = {
+              color_scheme_path = "/home/${self.user}/.config/qt5ct/colors/matugen.conf";
+              custom_palette = true;
+            };
+          };
 
-        qt5ctSettings = {
-          Appearance = {
-            color_scheme_path = "/home/${self.user}/.config/qt5ct/colors/matugen.conf";
-            custom_palette = true;
+          qt6ctSettings = {
+            Appearance = {
+              color_scheme_path = "/home/${self.user}/.config/qt5ct/colors/matugen.conf";
+              custom_palette = true;
+            };
           };
         };
 
-        qt6ctSettings = {
-          Appearance = {
-            color_scheme_path = "/home/${self.user}/.config/qt5ct/colors/matugen.conf";
-            custom_palette = true;
-          };
+        gtk = {
+          enable = true;
+          gtk4.extraCss = "@import 'colors.css';";
+          gtk3.extraCss = "@import 'colors.css';";
         };
-      };
-
-      gtk = {
-        enable = true;
-        gtk4.extraCss = "@import 'colors.css';";
-        gtk3.extraCss = "@import 'colors.css';";
-      };
-    }
+      }
     ];
   };
 }

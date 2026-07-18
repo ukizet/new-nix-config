@@ -1,12 +1,20 @@
 {self, ...}: {
   flake.nixosModules.gaming = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
-      # prismlauncher
       lutris
+      pulseaudio
     ];
 
     programs = {
-      steam.enable = true;
+      steam = {
+        enable = true;
+        package = pkgs.steam.override {
+          extraArgs = "-cef-disable-gpu-compositing";
+        };
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+        gamescopeSession.enable = true;
+      };
       gamescope.enable = true;
     };
   };

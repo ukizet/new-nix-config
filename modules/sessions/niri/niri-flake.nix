@@ -30,13 +30,10 @@
       self.nixosModules.ly
       self.nixosModules.matugen
       self.nixosModules.noctalia
-      self.nixosModules.pywal
       self.nixosModules.theming
     ];
 
     nixpkgs.overlays = [inputs.niri-flake.overlays.niri];
-
-    kitty.wal.enable = true;
 
     services.udisks2.enable = true; # Removable media.
     services.gvfs.enable = true; # Nautilus mount and trash support.

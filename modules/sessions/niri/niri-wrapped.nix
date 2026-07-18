@@ -68,7 +68,7 @@
       self.nixosModules.ly
       self.nixosModules.matugen
       self.nixosModules.noctalia
-      self.nixosModules.pywal
+      self.nixosModules.noctalia-niri-colors
       self.nixosModules.theming
     ];
 
@@ -76,8 +76,6 @@
       enable = true;
       package = wrappedNiri;
     };
-    kitty.wal.enable = true;
-
     services.udisks2.enable = true; # Removable media.
     services.gvfs.enable = true; # Nautilus mount and trash support.
 

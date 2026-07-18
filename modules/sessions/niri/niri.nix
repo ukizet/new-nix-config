@@ -11,11 +11,8 @@
       self.nixosModules.ly
       self.nixosModules.matugen
       self.nixosModules.noctalia
-      self.nixosModules.pywal
       self.nixosModules.theming
     ];
-
-    kitty.wal.enable = true;
 
     programs.niri.enable = true;
 

@@ -48,8 +48,8 @@
               enableTreesitter = true;
               nix = {
                 enable = true;
-                # extraDiagnostics.enable = true;
-                # lsp.enable = true;
+                extraDiagnostics.enable = true;
+                lsp.enable = true;
               };
               # rust.enable = true;
               python.enable = true;

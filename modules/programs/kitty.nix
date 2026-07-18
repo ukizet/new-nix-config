@@ -25,9 +25,10 @@
             confirm_os_window_close = 0;
             remember_window_size = "no";
             cursor_trail = 1;
+            background_opacity = "0.70";
           };
           extraConfig = lib.mkIf config.kitty.wal.enable ''
-            include ~/.cache/wal/colors-kitty.conf
+            include ~/.config/kitty/colors.conf
             background_opacity 0.85
           '';
           themeFile = lib.mkIf (!config.kitty.wal.enable) "Catppuccin-Mocha";

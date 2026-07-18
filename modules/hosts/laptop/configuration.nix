@@ -25,12 +25,14 @@
     ];
 
     # Use the systemd-boot EFI boot loader.
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
-    boot.loader.timeout = 1;
-
-    # Use latest kernel.
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+    boot = {
+      loader = {
+        systemd-boot.enable = true;
+        efi.canTouchEfiVariables = true;
+        timeout = 1;
+      };
+      kernelPackages = pkgs.linuxPackages_latest;
+    };
 
     # Use the GRUB EFI boot loader.
     # boot.loader = {
@@ -45,6 +47,7 @@
 
     # Enable flakes.
     nix.settings.experimental-features = ["nix-command" "flakes"];
+    nix.settings.trusted-users = ["root" "sas"];
 
     # Enable store optimization on every rebuild.
     # nix.settings.auto-optimise-store = true;
@@ -57,6 +60,12 @@
     # };
 
     networking.hostName = "nixos"; # Define your hostname.
+    networking.firewall = {
+      enable = true;
+      trustedInterfaces = ["tailscale0"];
+      # allowedUDPPorts = [config.services.tailscale.port];
+      allowedTCPPorts = [22];
+    };
 
     # Configure network connections interactively with nmcli or nmtui.
     networking.networkmanager.enable = true;
@@ -65,7 +74,7 @@
     time.timeZone = "Europe/Oslo";
 
     i18n = {
-      defaultLocale = "nb_NO.UTF-8";
+      defaultLocale = "en_US.UTF-8";
       extraLocaleSettings = {
         LC_ADDRESS = "nb_NO.UTF-8";
         LC_IDENTIFICATION = "nb_NO.UTF-8";
@@ -115,9 +124,16 @@
           system = "x86_64-linux";
           config.allowUnfree = true;
         };
-      in [
-        pkgs.intel-compute-runtime-legacy1 # Use the latest driver commit that worked with DaVinci Resolve.
-      ];
+      in
+        with pkgs; [
+          intel-compute-runtime-legacy1 # Use the latest driver commit that worked with DaVinci Resolve.
+          # amdvlk # AMD Vulkan driver
+        ];
+    };
+
+    # Prefer the AMD Radeon R5 M445 discrete GPU over Intel integrated graphics.
+    environment.sessionVariables = {
+      # DRI_PRIME = "1"; # Make all GL apps use the AMD GPU by default
     };
 
     users = {

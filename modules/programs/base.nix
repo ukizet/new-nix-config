@@ -3,100 +3,64 @@
     imports = [
       self.nixosModules.bash
       self.nixosModules.kitty
+      self.nixosModules.docker
       self.nixosModules.vpn
       self.nixosModules.zen-browser
       self.nixosModules.nvf
       self.nixosModules.audio_prod
       self.nixosModules.video_prod
       self.nixosModules.git
+      self.nixosModules.syncthing
+      self.nixosModules.tmux
+      self.nixosModules.flatpak
     ];
 
     # List packages installed in system profile.
     environment.systemPackages = with pkgs; [
+      # GENERAL
       (python3.withPackages (python-pkgs:
         with python-pkgs; [
           requests
         ]))
+      opencode
+      ffmpeg
+      jq
+      peazip
+      unrar-free
+      unzip
+      devenv # dev environment
+      obsidian # notes
+      duf # disk usage util
+      baobab # disk usage util
+      hledger
+      nil
+      alejandra
+      btop
+      htop
+      nvitop
+      amdgpu_top
+      nix-init # make nixpkgs with ease
+      qbittorrent
+      ani-cli # anime in terminal
+      anki
       yt-dlp
       gnome-clocks
       kdePackages.okular
       kdePackages.partitionmanager
       krita
-      # nixos related
+      # NIXOS RELATED
       appimage-run # workaround for appimages
-      # computer info
-      # fastfetch # os info
-      # lshw # extended hardware info
-      # resources
-      htop
-      # xwininfo
-      # media
-      # mpv # media player
-      # stremio # movies & anime & shows. And.. now it's uses old qtwebengine.. so I can't use it
-      ani-cli # anime in terminal
-      # spotube
-      # vlc # media player
-      pqiv # image viewer
-      # messaging
-      # element-desktop
+      # pqiv # image viewer
+      # MESSAGING
       ayugram-desktop # telegram client
-      # vesktop # discord client
-      # signal-desktop
-      # tmpmail
-      # coding
+      # CODING
       wl-clipboard # neovim requiring this
-      # vscodium-fhs
       zed-editor
       wget
-      # podman-compose
-      # waydroid
-      # browsers
-      # notes related
-      rclone # sync tool
-      # games related
+      # NOTES RELATED
+      # rclone # sync tool
+      # WINE RELATED
       wineWow64Packages.stable
-      # wineWow64Packages.fonts
-      # steamcmd
-      # piper # some shit for mouse
-      # libratbag # some shit for mouse
-      # protonup-qt
-      # antimicrox
-      # protontricks
-      # pkg-config
-      # unsorted
-      peazip
-      # qbittorrent-enhanced
-      unzip
-      # rustdesk-flutter # remote desktop
-      # sweet
-      # bitwarden-desktop # password manager
-      # winetricks
-      devenv # dev environment
-      obsidian # notes
-      # hardinfo2
-      # inputs.yt-x.packages."${system}".default # youtube in terminal
-      duf # disk usage util
-      # flutter
-      baobab # disk usage util
-      hledger
-      # hledger-ui
-      nil
-      alejandra
-      rqbit
-      # blanket
-      # inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-      # nvtopPackages.full
-      btop
-      # lmstudio
-      nix-init # make nixpkgs with ease
-      # dua
-      # bleachbit
-      # zeroclaw
-      # vscodium-fhs
-      # android-tools
-      # gradle
-      # javaPackages.compiler.openjdk17
-      # rmpc # TUI music player
     ];
 
     programs = {
@@ -106,6 +70,10 @@
         flake = "/home/sas/new-nix-config";
       };
       localsend.enable = true;
+    };
+    services.openssh = {
+      enable = true;
+      settings.PasswordAuthentication = false;
     };
 
     # List font packages installed in system profile.
