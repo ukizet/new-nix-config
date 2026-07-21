@@ -91,6 +91,7 @@
       nautilus
       wl-clipboard
       xwayland-satellite
+      xwayland
     ];
 
     home-manager.users.${self.user} = {config, ...}: {

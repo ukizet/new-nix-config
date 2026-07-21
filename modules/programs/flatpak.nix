@@ -3,37 +3,25 @@
   inputs,
   ...
 }: {
-  imports = [inputs.nix-flatpak.nixosModules.nix-flatpak];
   flake.nixosModules.flatpak = {
-    config,
-    lib,
-    ...
-  }: {
+    imports = [inputs.nix-flatpak.nixosModules.nix-flatpak];
+
     services.flatpak = {
       enable = true;
       update.auto = {
         enable = true;
-        onCalendar = "monthly"; # Default value
+        onCalendar = "monthly";
       };
       overrides = {
         global = {
-          # Force Wayland by default
-          Context.sockets = [
-            "wayland"
-          ];
-
+          Context.sockets = ["wayland"];
           Environment = {
-            # Fix un-themed cursor in some Wayland apps
             XCURSOR_PATH = "/run/host/user-share/icons:/run/host/share/icons";
-
-            # Force correct theme for some GTK apps
             GTK_THEME = "Adwaita:dark";
           };
         };
       };
-      packages = [
-        "org.d3cod3.Mosaic"
-      ];
+      packages = ["org.d3cod3.Mosaic" "com.github.tchx84.Flatseal"];
     };
   };
 }

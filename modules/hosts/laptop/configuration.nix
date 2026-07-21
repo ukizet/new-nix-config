@@ -34,30 +34,9 @@
       kernelPackages = pkgs.linuxPackages_latest;
     };
 
-    # Use the GRUB EFI boot loader.
-    # boot.loader = {
-    #   grub = {
-    #     enable = true;
-    #     device = "nodev"; # "nodev" is used for UEFI
-    #     efiSupport = true;
-    #     useOSProber = true;
-    #   };
-    #   efi.canTouchEfiVariables = true;
-    # };
-
     # Enable flakes.
     nix.settings.experimental-features = ["nix-command" "flakes"];
     nix.settings.trusted-users = ["root" "sas"];
-
-    # Enable store optimization on every rebuild.
-    # nix.settings.auto-optimise-store = true;
-
-    # Enable automatic garbace collection.
-    # nix.gc = {
-    #   automatic = true;
-    #   dates = "weekly";
-    #   options = "--delete-older-than 7d";
-    # };
 
     networking.hostName = "nixos"; # Define your hostname.
     networking.firewall = {
@@ -126,14 +105,9 @@
         };
       in
         with pkgs; [
-          intel-compute-runtime-legacy1 # Use the latest driver commit that worked with DaVinci Resolve.
+          # intel-compute-runtime-legacy1 # Use the latest driver commit that worked with DaVinci Resolve.
           # amdvlk # AMD Vulkan driver
         ];
-    };
-
-    # Prefer the AMD Radeon R5 M445 discrete GPU over Intel integrated graphics.
-    environment.sessionVariables = {
-      # DRI_PRIME = "1"; # Make all GL apps use the AMD GPU by default
     };
 
     users = {
