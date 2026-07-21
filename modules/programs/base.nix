@@ -1,7 +1,7 @@
 {self, ...}: {
   flake.nixosModules.base = {pkgs, ...}: {
     imports = [
-      self.nixosModules.bash
+      self.nixosModules.shell
       self.nixosModules.kitty
       self.nixosModules.docker
       self.nixosModules.vpn
