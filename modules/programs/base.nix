@@ -31,7 +31,7 @@
       devenv # dev environment
       obsidian # notes
       duf # disk usage util
-      baobab # disk usage util
+      gdu
       hledger
       nil
       alejandra

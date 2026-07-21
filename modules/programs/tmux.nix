@@ -6,7 +6,6 @@
       clock24 = true;
       historyLimit = 5000;
       keyMode = "vi";
-      newSession = true;
     };
   };
 }
