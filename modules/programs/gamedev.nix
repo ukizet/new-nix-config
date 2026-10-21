@@ -9,7 +9,6 @@
       # (pkgs.bottles.override {removeWarningPopup = true; })
       # aseprite
       # audacity
-      # davinci-resolve
       # dotnet-sdk
       # godot-mono
       # handbrake

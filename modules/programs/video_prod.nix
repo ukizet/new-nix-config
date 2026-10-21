@@ -22,9 +22,6 @@
     environment.systemPackages = with pkgs; [
       # obs-studio
       # wrappedKdenlive
-      blender
-      davinci-resolve
-      puredata
       gem
     ];
   };

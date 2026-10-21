@@ -1,5 +1,13 @@
-{self, ...}: {
-  flake.nixosModules.base = {pkgs, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
+  flake.nixosModules.base = {pkgs, ...}: let
+    unstablePkgs =
+      with inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+      [opencode devenv];
+  in {
     imports = [
       self.nixosModules.shell
       self.nixosModules.kitty
@@ -16,19 +24,23 @@
     ];
 
     # List packages installed in system profile.
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = (with pkgs; [
       # GENERAL
       (python3.withPackages (python-pkgs:
         with python-pkgs; [
           requests
         ]))
-      opencode
+      # ocrmypdf
+      # tesseract
+      # calibre
+      playerctl
+      vlc
+      vesktop
       ffmpeg
       jq
       peazip
       unrar-free
       unzip
-      devenv # dev environment
       obsidian # notes
       duf # disk usage util
       gdu
@@ -47,7 +59,7 @@
       gnome-clocks
       kdePackages.okular
       kdePackages.partitionmanager
-      krita
+      gimp
       # NIXOS RELATED
       appimage-run # workaround for appimages
       # pqiv # image viewer
@@ -61,7 +73,7 @@
       # rclone # sync tool
       # WINE RELATED
       wineWow64Packages.stable
-    ];
+    ]) ++ unstablePkgs;
 
     programs = {
       nh = {
@@ -70,6 +82,11 @@
         flake = "/home/sas/new-nix-config";
       };
       localsend.enable = true;
+    };
+    services.logind.settings.Login = {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchDocked = "ignore";
     };
     services.openssh = {
       enable = true;

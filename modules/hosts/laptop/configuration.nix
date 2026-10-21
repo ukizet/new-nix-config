@@ -1,11 +1,7 @@
 # Edit this configuration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-{
-  self,
-  inputs,
-  ...
-}: {
+{self, ...}: {
   flake.nixosModules.laptop = {pkgs, ...}: {
     # Import NixOS modules.
     imports = [
@@ -28,26 +24,30 @@
     boot = {
       loader = {
         systemd-boot.enable = true;
+        systemd-boot.graceful = true;
         efi.canTouchEfiVariables = true;
         timeout = 1;
       };
       kernelPackages = pkgs.linuxPackages_latest;
+      kernelModules = ["ntsync"];
     };
 
     # Enable flakes.
-    nix.settings.experimental-features = ["nix-command" "flakes"];
-    nix.settings.trusted-users = ["root" "sas"];
-
-    networking.hostName = "nixos"; # Define your hostname.
-    networking.firewall = {
-      enable = true;
-      trustedInterfaces = ["tailscale0"];
-      # allowedUDPPorts = [config.services.tailscale.port];
-      allowedTCPPorts = [22];
+    nix.settings = {
+      trusted-users = ["root" "sas"];
+      experimental-features = ["nix-command" "flakes"];
     };
 
-    # Configure network connections interactively with nmcli or nmtui.
-    networking.networkmanager.enable = true;
+    networking = {
+      hostName = "nixos"; # Define your hostname.
+      networkmanager.enable = true;
+      firewall = {
+        enable = true;
+        trustedInterfaces = ["tailscale0"];
+        allowedTCPPorts = [22];
+        # Configure network connections interactively with nmcli or nmtui.
+      };
+    };
 
     # Set your time zone.
     time.timeZone = "Europe/Oslo";
@@ -98,16 +98,6 @@
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = let
-        pkgs = import inputs.nixpkgs-c5ae371f1 {
-          system = "x86_64-linux";
-          config.allowUnfree = true;
-        };
-      in
-        with pkgs; [
-          # intel-compute-runtime-legacy1 # Use the latest driver commit that worked with DaVinci Resolve.
-          # amdvlk # AMD Vulkan driver
-        ];
     };
 
     users = {
