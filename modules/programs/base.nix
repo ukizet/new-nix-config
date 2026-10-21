@@ -4,9 +4,11 @@
   ...
 }: {
   flake.nixosModules.base = {pkgs, ...}: let
-    unstablePkgs =
-      with inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-      [opencode devenv];
+    unstablePkgs = with inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}; [
+      opencode
+      devenv
+      obsidian
+    ];
   in {
     imports = [
       self.nixosModules.shell
@@ -24,56 +26,50 @@
     ];
 
     # List packages installed in system profile.
-    environment.systemPackages = (with pkgs; [
-      # GENERAL
-      (python3.withPackages (python-pkgs:
-        with python-pkgs; [
-          requests
-        ]))
-      # ocrmypdf
-      # tesseract
-      # calibre
-      playerctl
-      vlc
-      vesktop
-      ffmpeg
-      jq
-      peazip
-      unrar-free
-      unzip
-      obsidian # notes
-      duf # disk usage util
-      gdu
-      hledger
-      nil
-      alejandra
-      btop
-      htop
-      nvitop
-      amdgpu_top
-      nix-init # make nixpkgs with ease
-      qbittorrent
-      ani-cli # anime in terminal
-      anki
-      yt-dlp
-      gnome-clocks
-      kdePackages.okular
-      kdePackages.partitionmanager
-      gimp
-      # NIXOS RELATED
-      appimage-run # workaround for appimages
-      # pqiv # image viewer
-      # MESSAGING
-      ayugram-desktop # telegram client
-      # CODING
-      wl-clipboard # neovim requiring this
-      zed-editor
-      wget
-      # NOTES RELATED
-      # rclone # sync tool
-      # WINE RELATED
-      wineWow64Packages.stable
-    ]) ++ unstablePkgs;
+    environment.systemPackages =
+      (with pkgs; [
+        # GENERAL
+        (python3.withPackages (python-pkgs:
+          with python-pkgs; [
+            requests
+          ]))
+        playerctl
+        vlc
+        vesktop
+        ffmpeg
+        jq
+        peazip
+        unrar-free
+        unzip
+        duf # disk usage util
+        gdu
+        hledger
+        nil
+        alejandra
+        btop
+        htop
+        nvitop
+        amdgpu_top
+        nix-init # make nixpkgs with ease
+        qbittorrent
+        anki
+        yt-dlp
+        gnome-clocks
+        kdePackages.okular
+        kdePackages.partitionmanager
+        # NIXOS RELATED
+        appimage-run # workaround for appimages
+        # MESSAGING
+        ayugram-desktop # telegram client
+        # CODING
+        wl-clipboard # neovim requiring this
+        zed-editor
+        wget
+        # NOTES RELATED
+        # WINE RELATED
+        wineWow64Packages.stable
+      ])
+      ++ unstablePkgs;
 
     programs = {
       nh = {
