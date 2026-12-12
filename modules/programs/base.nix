@@ -4,10 +4,15 @@
   ...
 }: {
   flake.nixosModules.base = {pkgs, ...}: let
-    unstablePkgs = with inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}; [
-      opencode
+    unstable = import inputs.nixpkgs-unstable {
+      system = pkgs.stdenv.hostPlatform.system;
+      config.allowUnfree = true;
+    };
+    unstablePkgs = with unstable; [
+      bubblewrap
       devenv
       obsidian
+      deepseek-harness
     ];
   in {
     imports = [
@@ -33,6 +38,7 @@
           with python-pkgs; [
             requests
           ]))
+        opencode
         playerctl
         vlc
         vesktop
@@ -42,7 +48,9 @@
         unrar-free
         unzip
         duf # disk usage util
-        gdu
+        gdu # Go disk usage analyzer with browsing
+        dua # Rust disk usage analyzer with browsing
+        yazi # files manager
         hledger
         nil
         alejandra
